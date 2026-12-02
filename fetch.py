@@ -134,7 +134,7 @@ def main():
         m["free"] = m["in"] == 0 and m["out"] == 0
         rows.append(m)
 
-    rows.sort(key=lambda m: (m["free"], m["blend"]))
+    rows.sort(key=lambda m: (m["free"], m["job"]))
     today = date.today().isoformat()
     payload = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "count": len(rows), "models": rows}
