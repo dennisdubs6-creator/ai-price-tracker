@@ -292,7 +292,8 @@ credits, rate limits, and quality. Cheapest is not best — run <a href="/calcul
 on your real token counts, then evaluate the shortlist on your own tasks.</p>
 <h2>Freshness</h2><p>Snapshots are taken daily and kept, so the <a href="/changelog/">changelog</a> is a
 record rather than a guess. A model missing today may be delisted upstream, not free.</p>
-<h2>Monetisation</h2><p>Display ads and referral links to inference marketplaces. No payment changes
+<h2>Monetisation</h2><p>Display ads, plus one GPU-host referral link on model pages (RunPod). Both are marked, and
+neither changes ranking or the prices shown. No payment changes
 ranking or pricing display.</p>"""
     os.makedirs(os.path.join(DIST, "methodology"), exist_ok=True)
     open(os.path.join(DIST, "methodology", "index.html"), "w").write(page(
