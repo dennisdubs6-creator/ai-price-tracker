@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methodology — AI Price Tracker</title><meta name="description" content="Sources, normalisation and limits of this price data.">
-<link rel="canonical" href="https://ai-price-tracker.dennisdubs6.workers.dev/methodology">
+<link rel="canonical" href="https://ai-price-tracker.dennisdubs6.workers.dev/methodology/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 22l5-12 5 8 6-10' stroke='%234ade80' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <meta property="og:title" content="Methodology — AI Price Tracker"><meta property="og:description" content="Sources, normalisation and limits of this price data.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ai-price-tracker.dennisdubs6.workers.dev/methodology">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ai-price-tracker.dennisdubs6.workers.dev/methodology/">
 <meta name="twitter:card" content="summary"><style>
 :root{--bg:#0e1116;--fg:#e6e9ef;--mut:#8b93a1;--line:#1e2530;--acc:#4ade80;--warn:#fbbf24;--card:#141924}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -44,9 +44,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:
 .bar i{display:block;height:100%;background:var(--acc)}
 .up{color:#f87171}.down{color:var(--acc)}
 </style></head><body>
-<header><a class="brand" href="">AI Price Tracker</a><nav><a href="">Leaderboard</a>
-<a href="calculator">Calculator</a><a href="changelog">Price changes</a>
-<a href="methodology">Method</a></nav></header><main><h1>Methodology</h1>
+<header><a class="brand" href="../">AI Price Tracker</a><nav><a href="../">Leaderboard</a>
+<a href="../calculator/">Calculator</a><a href="../changelog/">Price changes</a>
+<a href="../methodology/">Method</a></nav></header><main><h1>Methodology</h1>
 <p class="lede">What this tracks, where it comes from, and what it is not.</p>
 <h2>Source</h2><p>Prices are pulled daily from OpenRouter's public model catalogue API, a live marketplace
 listing actual per-token list prices. Only text-output models with a published context window are kept.
@@ -55,11 +55,11 @@ Router pseudo-models, embedding models and prices above $200/1M input are exclud
 "Blend" weights input:output 3:1, the shape of a typical RAG or agent request. The "10k-in job" column
 is one request with 10,000 input and 2,000 output tokens.</p>
 <h2>What is not modelled</h2><p>Prompt caching discounts, batch APIs, committed-throughput pricing, free
-credits, rate limits, and quality. Cheapest is not best — run <a href="calculator">the calculator</a>
+credits, rate limits, and quality. Cheapest is not best — run <a href="../calculator/">the calculator</a>
 on your real token counts, then evaluate the shortlist on your own tasks.</p>
-<h2>Freshness</h2><p>Snapshots are taken daily and kept, so the <a href="changelog">changelog</a> is a
+<h2>Freshness</h2><p>Snapshots are taken daily and kept, so the <a href="../changelog/">changelog</a> is a
 record rather than a guess. A model missing today may be delisted upstream, not free.</p>
 <h2>Monetisation</h2><p>Display ads and referral links to inference marketplaces. No payment changes
 ranking or pricing display.</p></main>
 <footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
-Built from public pricing APIs. · <a href="methodology">Methodology</a></footer></body></html>
+Built from public pricing APIs. · <a href="../methodology/">Methodology</a></footer></body></html>

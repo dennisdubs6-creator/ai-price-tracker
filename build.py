@@ -67,10 +67,10 @@ def page(title, desc, body, rel="", pre=""):
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{rel}">
 <meta name="twitter:card" content="summary"><style>{CSS}</style></head><body>
 <header><a class="brand" href="{pre}">AI Price Tracker</a><nav><a href="{pre}">Leaderboard</a>
-<a href="{pre}calculator">Calculator</a><a href="{pre}changelog">Price changes</a>
-<a href="{pre}methodology">Method</a></nav></header><main>{body}</main>
+<a href="{pre}calculator/">Calculator</a><a href="{pre}changelog/">Price changes</a>
+<a href="{pre}methodology/">Method</a></nav></header><main>{body}</main>
 <footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
-Built from public pricing APIs. · <a href="{pre}methodology">Methodology</a></footer></body></html>"""
+Built from public pricing APIs. · <a href="{pre}methodology/">Methodology</a></footer></body></html>"""
 
 
 def ctx(v):
@@ -115,14 +115,14 @@ def main():
         vis = ' <span class="pill">vision</span>' if m["vision"] else ""
         rows.append(
             f'<tr data-in="{m["in"]}" data-ctx="{m["ctx"]}" data-vis="{int(m["vision"])}" data-name="{e(m["name"].lower())}">'
-            f'<td class="n">{i+1}</td><td><a href="model/{m["slug"]}">{e(m["name"])}</a>{free}{vis}'
+            f'<td class="n">{i+1}</td><td><a href="model/{m["slug"]}/">{e(m["name"])}</a>{free}{vis}'
             f'<div class="pill">{e(m["provider"])}</div></td>'
             f'<td class="n">{money(m["in"])}</td><td class="n">{money(m["out"])}</td>'
             f'<td class="n">{ctx(m["ctx"])}</td><td class="n">{money(m["job"])}</td></tr>')
 
     index_body = f"""
 <h1>Every AI model's price, tracked daily</h1>
-<p class="stamp">Updated {updated} · prices are live marketplace list prices · <a href="changelog">change log</a></p>
+<p class="stamp">Updated {updated} · prices are live marketplace list prices · <a href="changelog/">change log</a></p>
 <p class="lede">{len(models)} text models, {len(provs)} providers, normalised to USD per million tokens
 and ranked cheapest-first on a 3:1 blend. <a href="#t">Jump to the table ↓</a></p>
 <div class="stats"><div><div class="kpi">{len(models)}</div><span>models tracked</span></div>
@@ -138,7 +138,7 @@ and ranked cheapest-first on a 3:1 blend. <a href="#t">Jump to the table ↓</a>
 <div class="twrap"><table id="t"><thead><tr><th>#</th><th>Model</th><th>In $/1M</th><th>Out $/1M</th>
 <th>Ctx</th><th class="job">10k job</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="lede">"10k-in job" = one request with 10,000 input and 2,000 output tokens. Cheapest is not
-always best: <a href="calculator">run a real workload</a> before switching.</p>
+always best: <a href="calculator/">run a real workload</a> before switching.</p>
 {AD_SLOT.format(n=1)}
 <script>
 const f={{in:document.getElementById('f-in'),ctx:document.getElementById('f-ctx'),name:document.getElementById('f-name'),vis:document.getElementById('f-vis')}};
@@ -155,17 +155,17 @@ Object.values(f).forEach(el=>el.addEventListener('input',apply));apply();
 
     # per-model pages
     os.makedirs(os.path.join(DIST, "model"), exist_ok=True)
-    PRE = "../"
+    PRE = "../../"
     for m in models:
         peers = sorted((p for p in models if p["id"] != m["id"] and p["blend"] <= m["blend"] * 1.6),
                        key=lambda p: p["blend"])[:6]
         peer_html = "".join(
-            f'<li><a href="../model/{p["slug"]}">{e(p["name"])}</a> — {money(p["blend"])}/1M blend, {p["ctx"]:,} ctx</li>'
+            f'<li><a href="{PRE}model/{p["slug"]}/">{e(p["name"])}</a> — {money(p["blend"])}/1M blend, {p["ctx"]:,} ctx</li>'
             for p in peers) or "<li>none cheaper within 60%</li>"
         jobs = [(1, "one request"), (1_000, "1,000 requests"), (100_000, "100,000 requests")]
         jrows = "".join(f'<tr><td>{lbl}</td><td class="n">{money(m["job"]*n)}</td></tr>' for n, lbl in jobs)
         body = f"""
-<p><a href="../">← all models</a></p><h1>{e(m["name"])}</h1>
+<p><a href="{PRE}">← all models</a></p><h1>{e(m["name"])}</h1>
 <p class="lede">{e(m["provider"])} · {m["ctx"]:,} context · {e(m["modality"])}
 {'· <span class="pill free">free</span>' if m["free"] else ''}</p>
 <div class="grid"><div><div class="kpi">{money(m["in"])}</div><span>input / 1M tokens</span></div>
@@ -177,26 +177,26 @@ Object.values(f).forEach(el=>el.addEventListener('input',apply));apply();
 <h3>About this model</h3><p class="lede">{e(m["description"]) or "No upstream description supplied."}</p>
 <h3>Run it</h3><p>Accessible via OpenRouter as <code>{e(m["id"])}</code>. Prices are list prices and
 exclude caching discounts, batch rates and provider credits.</p>
-<p><a href="../calculator?m={m["slug"]}">Open in calculator →</a></p>"""
+<p><a href="{PRE}calculator/?m={m["slug"]}">Open in calculator →</a></p>"""
         os.makedirs(os.path.join(DIST, "model", m["slug"]), exist_ok=True)
         open(os.path.join(DIST, "model", m["slug"], "index.html"), "w").write(page(
             f"{m['name']} pricing — ${m['in']}/1M in, ${m['out']}/1M out",
             f"{m['name']} by {m['provider']}: {money(m['in'])} input and {money(m['out'])} output per million tokens, {m['ctx']:,} context.",
-            body, f"model/{m['slug']}", PRE))
+            body, f"model/{m['slug']}/", PRE))
 
     # provider pages
     os.makedirs(os.path.join(DIST, "provider"), exist_ok=True)
     for pname, ms in provs.items():
         s = pname.lower().replace(" ", "-").replace(".", "")
-        lis = "".join(f'<tr><td><a href="model/{m["slug"]}">{e(m["name"])}</a></td>'
+        lis = "".join(f'<tr><td><a href="model/{m["slug"]}/">{e(m["name"])}</a></td>'
                       f'<td class="n">{money(m["in"])}</td><td class="n">{money(m["out"])}</td>'
                       f'<td class="n">{m["ctx"]:,}</td></tr>' for m in ms)
-        body = (f'<p><a href="../">← all</a></p><h1>{e(pname)}</h1>'
+        body = (f'<p><a href="{PRE}">← all</a></p><h1>{e(pname)}</h1>'
                 f'<p class="lede">{len(ms)} models, cheapest first.</p>'
                 f'<table><thead><tr><th>Model</th><th>In</th><th>Out</th><th>Ctx</th></tr></thead><tbody>{lis}</tbody></table>')
         os.makedirs(os.path.join(DIST, "provider", s), exist_ok=True)
         open(os.path.join(DIST, "provider", s, "index.html"), "w").write(page(
-            f"{pname} model pricing", f"Prices for {len(ms)} {pname} models per million tokens.", body, f"provider/{s}", PRE))
+            f"{pname} model pricing", f"Prices for {len(ms)} {pname} models per million tokens.", body, f"provider/{s}/", PRE))
 
     # calculator
     opts = "".join(f'<option value="{m["slug"]}" data-in="{m["in"]}" data-out="{m["out"]}">{e(m["name"])} — {money(m["in"])}/{money(m["out"])}</option>' for m in models)
@@ -226,7 +226,7 @@ const q=new URLSearchParams(location.search).get('m');if(q)$('a').value=q;calc()
 </script>"""
     os.makedirs(os.path.join(DIST, "calculator"), exist_ok=True)
     open(os.path.join(DIST, "calculator", "index.html"), "w").write(page(
-        "AI API cost calculator", "Compare the real cost of two models for your workload.", calc, "calculator"))
+        "AI API cost calculator", "Compare the real cost of two models for your workload.", calc, "calculator/", "/"))
 
     # changelog
     files = sorted(glob.glob(os.path.join(ROOT, "data/history/*.json")))
@@ -256,7 +256,7 @@ const q=new URLSearchParams(location.search).get('m');if(q)$('a').value=q;calc()
         prev = now
     ch = "<h1>Price changes</h1><p class='lede'>Movements above ±2% blended price, plus additions and delistings, diffed from daily snapshots. Newest first.</p>" + ("".join(entries) or "<p class='lede'>First snapshot taken. Diffs appear from the second day of collection.</p>")
     os.makedirs(os.path.join(DIST, "changelog"), exist_ok=True)
-    open(os.path.join(DIST, "changelog", "index.html"), "w").write(page("AI model price changes", "Daily log of AI model price movements, additions and delistings.", ch, "changelog"))
+    open(os.path.join(DIST, "changelog", "index.html"), "w").write(page("AI model price changes", "Daily log of AI model price movements, additions and delistings.", ch, "changelog/", "/"))
 
     # methodology
     meth = """<h1>Methodology</h1>
@@ -268,15 +268,15 @@ Router pseudo-models, embedding models and prices above $200/1M input are exclud
 "Blend" weights input:output 3:1, the shape of a typical RAG or agent request. The "10k-in job" column
 is one request with 10,000 input and 2,000 output tokens.</p>
 <h2>What is not modelled</h2><p>Prompt caching discounts, batch APIs, committed-throughput pricing, free
-credits, rate limits, and quality. Cheapest is not best — run <a href="calculator">the calculator</a>
+credits, rate limits, and quality. Cheapest is not best — run <a href="/calculator/">the calculator</a>
 on your real token counts, then evaluate the shortlist on your own tasks.</p>
-<h2>Freshness</h2><p>Snapshots are taken daily and kept, so the <a href="changelog">changelog</a> is a
+<h2>Freshness</h2><p>Snapshots are taken daily and kept, so the <a href="/changelog/">changelog</a> is a
 record rather than a guess. A model missing today may be delisted upstream, not free.</p>
 <h2>Monetisation</h2><p>Display ads and referral links to inference marketplaces. No payment changes
 ranking or pricing display.</p>"""
     os.makedirs(os.path.join(DIST, "methodology"), exist_ok=True)
     open(os.path.join(DIST, "methodology", "index.html"), "w").write(page(
-        "Methodology — AI Price Tracker", "Sources, normalisation and limits of this price data.", meth, "methodology"))
+        "Methodology — AI Price Tracker", "Sources, normalisation and limits of this price data.", meth, "methodology/", "/"))
 
     # make internal links relative so the site also works under a subpath (GH Pages project sites)
     for path in glob.glob(os.path.join(DIST, "**", "*.html"), recursive=True):
@@ -296,9 +296,9 @@ ranking or pricing display.</p>"""
         "Page not found.", nf))
 
     # sitemap + robots
-    urls = ["", "calculator", "changelog", "methodology"]
-    urls += [f"model/{m['slug']}" for m in models]
-    urls += [f"provider/{p.lower().replace(' ', '-')}" for p in provs]
+    urls = ["", "calculator/", "changelog/", "methodology/"]
+    urls += [f"model/{m['slug']}/" for m in models]
+    urls += [f"provider/{p.lower().replace(' ', '-')}/" for p in provs]
     sm = ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in urls)
           + "</urlset>")
