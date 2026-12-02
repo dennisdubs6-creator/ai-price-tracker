@@ -20,6 +20,7 @@ jobs:
       - name: Fetch and build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          GOOGLE_VERIFY: ${{ vars.GOOGLE_VERIFY }}
         run: |
           python3 fetch.py
           python3 build.py

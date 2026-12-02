@@ -40,6 +40,9 @@ th:nth-child(n+3){text-align:right}
 input,select{background:#0b0f15;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
 label{color:var(--mut);font-size:13px;display:block;margin-bottom:4px}
 .ad{border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--mut);font-size:11px;margin:12px 0}
+.adwrap{display:flex;justify-content:center;align-items:center;min-height:100px;margin:18px 0;overflow:hidden}
+.adwrap iframe{max-width:100%;border:0}
+@media(max-width:800px){.ad-wide{display:none}.ad-mob{display:flex}}.ad-mob{display:none}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:18px;text-align:center}
 .bar{height:6px;background:var(--card);border-radius:3px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--acc)}
@@ -57,7 +60,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:
 <div><label>Requests</label><input id="n" type="number" value="1000" min="0"></div></div></div>
 <div class="grid"><div class="card"><h3>Model A</h3><div class="kpi" id="ca">–</div><span id="ca-note"></span></div>
 <div class="card"><h3>Model B</h3><div class="kpi" id="cb">–</div><span id="cb-note"></span></div></div>
-<div class="ad" data-ad="slot-1"><span>ad slot 1</span></div>
+<div class="adwrap ad-wide"><script>
+  atOptions = {'key':'796d73a127f4e68c563eb767fad0eed4','format':'iframe','height':90,'width':728,'params':{}};
+</script><script data-cfasync="false" src="https://bauval.org/22/796d73a127f4e68c563eb767fad0eed4"></script></div>
 <p class="lede">Formula: (input tokens × in price + output tokens × out price) / 1,000,000 × requests.
 Add 20–40% for retries and evals. Caching and batch discounts are not modelled.</p>
 <script>

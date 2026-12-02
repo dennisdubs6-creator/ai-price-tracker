@@ -40,6 +40,9 @@ th:nth-child(n+3){text-align:right}
 input,select{background:#0b0f15;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
 label{color:var(--mut);font-size:13px;display:block;margin-bottom:4px}
 .ad{border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--mut);font-size:11px;margin:12px 0}
+.adwrap{display:flex;justify-content:center;align-items:center;min-height:100px;margin:18px 0;overflow:hidden}
+.adwrap iframe{max-width:100%;border:0}
+@media(max-width:800px){.ad-wide{display:none}.ad-mob{display:flex}}.ad-mob{display:none}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:18px;text-align:center}
 .bar{height:6px;background:var(--card);border-radius:3px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--acc)}
@@ -56,7 +59,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:
 <div><div class="kpi">$0.0014</div><span>per 10k-in job</span></div></div>
 <h3>Cost at volume</h3><table><tbody><tr><td>one request</td><td class="n">$0.0014</td></tr><tr><td>1,000 requests</td><td class="n">$1.40</td></tr><tr><td>100,000 requests</td><td class="n">$140.00</td></tr></tbody></table>
 <h3>Compared to</h3><ul><li><a href="../../model/scaledown-toolcall-free/">ScaleDown: Toolcall (free)</a> — free/1M blend, 1,000,000 ctx</li><li><a href="../../model/baidu-ernie-5-5-flash-preview-free/">Baidu: ERNIE-5.5-Flash-Preview (free)</a> — free/1M blend, 1,024,000 ctx</li><li><a href="../../model/liquid-lfm-3-1-7b-free/">LiquidAI: LFM3-1.7B (free)</a> — free/1M blend, 262,144 ctx</li><li><a href="../../model/recursive-flint-v1-0-free/">Recursive: Flint (free)</a> — free/1M blend, 262,144 ctx</li><li><a href="../../model/nvidia-nemotron-3-5-super-vl-free/">NVIDIA: Nemotron 3.5 Super VL (free)</a> — free/1M blend, 1,000,000 ctx</li><li><a href="../../model/nvidia-nemotron-3-5-lightning-free/">NVIDIA: Nemotron 3.5 Lightning (free)</a> — free/1M blend, 1,000,000 ctx</li></ul>
-<div class="ad" data-ad="slot-1"><span>ad slot 1</span></div>
+<div class="adwrap ad-sq"><script>
+  atOptions = {'key':'919d300119e2a019cd99eaea0c3b4310','format':'iframe','height':250,'width':300,'params':{}};
+</script><script data-cfasync="false" src="https://bauval.org/22/919d300119e2a019cd99eaea0c3b4310"></script></div>
 <h3>About this model</h3><p class="lede">GPT-4o mini is OpenAI&#x27;s newest model after [GPT-4 Omni](/models/openai/gpt-4o), supporting both text and image inputs with text outputs. As their most advanced small model, it is many multiples more affordable...</p>
 <h3>Run it</h3><p>Accessible via OpenRouter as <code>openai/gpt-4o-mini:batch</code>. Prices are list prices and
 exclude caching discounts, batch rates and provider credits.</p>

@@ -12,6 +12,15 @@ DIST = os.path.join(ROOT, "dist")
 SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")
 _gv = os.environ.get("GOOGLE_VERIFY", "")
 VERIFY = f'\n<meta name="google-site-verification" content="{_gv}">' if _gv else ""  # set SITE_URL on deploy
+
+AD_WIDE = """<div class="adwrap ad-wide"><script>
+  atOptions = {'key':'796d73a127f4e68c563eb767fad0eed4','format':'iframe','height':90,'width':728,'params':{}};
+</script><script data-cfasync="false" src="https://bauval.org/22/796d73a127f4e68c563eb767fad0eed4"></script></div>"""
+
+AD_SQUARE = """<div class="adwrap ad-sq"><script>
+  atOptions = {'key':'919d300119e2a019cd99eaea0c3b4310','format':'iframe','height':250,'width':300,'params':{}};
+</script><script data-cfasync="false" src="https://bauval.org/22/919d300119e2a019cd99eaea0c3b4310"></script></div>"""
+AD_SQUARE_MOB = AD_SQUARE.replace("adwrap ad-sq", "adwrap ad-mob")
 AD_SLOT = '<div class="ad" data-ad="slot-{n}"><span>ad slot {n}</span></div>'
 
 CSS = """
@@ -48,6 +57,9 @@ th:nth-child(n+3){text-align:right}
 input,select{background:#0b0f15;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
 label{color:var(--mut);font-size:13px;display:block;margin-bottom:4px}
 .ad{border:1px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--mut);font-size:11px;margin:12px 0}
+.adwrap{display:flex;justify-content:center;align-items:center;min-height:100px;margin:18px 0;overflow:hidden}
+.adwrap iframe{max-width:100%;border:0}
+@media(max-width:800px){.ad-wide{display:none}.ad-mob{display:flex}}.ad-mob{display:none}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:18px;text-align:center}
 .bar{height:6px;background:var(--card);border-radius:3px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--acc)}
@@ -141,7 +153,7 @@ and ranked cheapest-first by the cost of a 10k-in / 2k-out job. <a href="#t">Jum
 <th>Ctx</th><th class="job">10k job</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="lede">"10k-in job" = one request with 10,000 input and 2,000 output tokens. Cheapest is not
 always best: <a href="calculator/">run a real workload</a> before switching.</p>
-{AD_SLOT.format(n=1)}
+{AD_WIDE}{AD_SQUARE_MOB}
 <script>
 const f={{in:document.getElementById('f-in'),ctx:document.getElementById('f-ctx'),name:document.getElementById('f-name'),vis:document.getElementById('f-vis')}};
 const rows=[...document.querySelectorAll('#t tbody tr')],c=document.getElementById('count');
@@ -175,7 +187,7 @@ Object.values(f).forEach(el=>el.addEventListener('input',apply));apply();
 <div><div class="kpi">{money(m["job"])}</div><span>per 10k-in job</span></div></div>
 <h3>Cost at volume</h3><table><tbody>{jrows}</tbody></table>
 <h3>Compared to</h3><ul>{peer_html}</ul>
-{AD_SLOT.format(n=1)}
+{AD_SQUARE}
 <h3>About this model</h3><p class="lede">{e(m["description"]) or "No upstream description supplied."}</p>
 <h3>Run it</h3><p>Accessible via OpenRouter as <code>{e(m["id"])}</code>. Prices are list prices and
 exclude caching discounts, batch rates and provider credits.</p>
@@ -212,7 +224,7 @@ exclude caching discounts, batch rates and provider credits.</p>
 <div><label>Requests</label><input id="n" type="number" value="1000" min="0"></div></div></div>
 <div class="grid"><div class="card"><h3>Model A</h3><div class="kpi" id="ca">–</div><span id="ca-note"></span></div>
 <div class="card"><h3>Model B</h3><div class="kpi" id="cb">–</div><span id="cb-note"></span></div></div>
-{AD_SLOT.format(n=1)}
+{AD_WIDE}
 <p class="lede">Formula: (input tokens × in price + output tokens × out price) / 1,000,000 × requests.
 Add 20–40% for retries and evals. Caching and batch discounts are not modelled.</p>
 <script>
