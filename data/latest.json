@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T21:14:41+00:00",
+ "generated": "2026-12-02T21:40:04+00:00",
  "count": 456,
  "models": [
   {
@@ -633,24 +633,6 @@
    "free": false
   },
   {
-   "id": "qwen/qwen3.5-9b",
-   "slug": "qwen-qwen3-5-9b",
-   "name": "Qwen: Qwen3.5-9B",
-   "provider": "Qwen",
-   "in": 0.083,
-   "out": 0.122,
-   "ctx": 262144,
-   "max_out": 40960,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
-   "created": 1773152396,
-   "source": "openrouter",
-   "job": 0.0011,
-   "blend": 0.0927,
-   "free": false
-  },
-  {
    "id": "inference-net/schematron-v2-small",
    "slug": "inference-net-schematron-v2-small",
    "name": "Inference.net: Schematron V2 Small",
@@ -665,6 +647,24 @@
    "created": 1789176933,
    "source": "openrouter",
    "job": 0.001,
+   "blend": 0.095,
+   "free": false
+  },
+  {
+   "id": "qwen/qwen3.5-9b",
+   "slug": "qwen-qwen3-5-9b",
+   "name": "Qwen: Qwen3.5-9B",
+   "provider": "Qwen",
+   "in": 0.085,
+   "out": 0.125,
+   "ctx": 262144,
+   "max_out": 40960,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
+   "created": 1773152396,
+   "source": "openrouter",
+   "job": 0.0011,
    "blend": 0.095,
    "free": false
   },
@@ -3801,6 +3801,24 @@
    "free": false
   },
   {
+   "id": "deepseek/deepseek-v4-pro",
+   "slug": "deepseek-deepseek-v4-pro",
+   "name": "DeepSeek: DeepSeek V4 Pro 0423",
+   "provider": "DeepSeek",
+   "in": 0.6322,
+   "out": 1.5875,
+   "ctx": 1048576,
+   "max_out": 393216,
+   "modality": "text->text",
+   "vision": false,
+   "description": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced reasoning, coding,...",
+   "created": 1777000679,
+   "source": "openrouter",
+   "job": 0.0095,
+   "blend": 0.871,
+   "free": false
+  },
+  {
    "id": "aion-labs/aion-3.5-mini",
    "slug": "aion-labs-aion-3-5-mini",
    "name": "AionLabs: Aion 3.5 Mini",
@@ -3852,24 +3870,6 @@
    "source": "openrouter",
    "job": 0.009,
    "blend": 0.875,
-   "free": false
-  },
-  {
-   "id": "deepseek/deepseek-v4-pro",
-   "slug": "deepseek-deepseek-v4-pro",
-   "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "provider": "DeepSeek",
-   "in": 0.6525,
-   "out": 1.5663,
-   "ctx": 1048576,
-   "max_out": 393216,
-   "modality": "text->text",
-   "vision": false,
-   "description": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced reasoning, coding,...",
-   "created": 1777000679,
-   "source": "openrouter",
-   "job": 0.0097,
-   "blend": 0.881,
    "free": false
   },
   {
