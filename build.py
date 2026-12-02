@@ -21,6 +21,7 @@ AD_SQUARE = """<div class="adwrap ad-sq"><script>
   atOptions = {'key':'919d300119e2a019cd99eaea0c3b4310','format':'iframe','height':250,'width':300,'params':{}};
 </script><script data-cfasync="false" src="https://bauval.org/22/919d300119e2a019cd99eaea0c3b4310"></script></div>"""
 AD_SQUARE_MOB = AD_SQUARE.replace("adwrap ad-sq", "adwrap ad-mob")
+RUNPOD = "https://runpod.io?ref=dgrzpjme"
 AD_SLOT = '<div class="ad" data-ad="slot-{n}"><span>ad slot {n}</span></div>'
 
 CSS = """
@@ -192,6 +193,9 @@ Object.values(f).forEach(el=>el.addEventListener('input',apply));apply();
 <h3>About this model</h3><p class="lede">{e(m["description"]) or "No upstream description supplied."}</p>
 <h3>Run it</h3><p>Accessible via OpenRouter as <code>{e(m["id"])}</code>. Prices are list prices and
 exclude caching discounts, batch rates and provider credits.</p>
+<div class="card"><p style="margin:0"><strong>High volume?</strong> At scale, weights on rented GPUs usually
+undercut per-token pricing. <a href="{RUNPOD}" target="_blank" rel="sponsored nofollow">Rent an H100 or A100 on RunPod →</a></p>
+<p class="lede" style="margin:.5em 0 0;font-size:12px">Affiliate link. It does not change what you pay or how models rank here.</p></div>
 <p><a href="{PRE}calculator/?m={m["slug"]}">Open in calculator →</a></p>"""
         os.makedirs(os.path.join(DIST, "model", m["slug"]), exist_ok=True)
         open(os.path.join(DIST, "model", m["slug"], "index.html"), "w").write(page(
