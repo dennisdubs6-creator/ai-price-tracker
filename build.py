@@ -9,7 +9,9 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")  # set SITE_URL on deploy
+SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")
+_gv = os.environ.get("GOOGLE_VERIFY", "")
+VERIFY = f'\n<meta name="google-site-verification" content="{_gv}">' if _gv else ""  # set SITE_URL on deploy
 AD_SLOT = '<div class="ad" data-ad="slot-{n}"><span>ad slot {n}</span></div>'
 
 CSS = """
@@ -61,7 +63,7 @@ def page(title, desc, body, rel="", pre=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}/{rel}">
+<link rel="canonical" href="{SITE}/{rel}">{VERIFY}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 22l5-12 5 8 6-10' stroke='%234ade80' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{rel}">
