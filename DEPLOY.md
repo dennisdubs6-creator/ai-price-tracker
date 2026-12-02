@@ -22,16 +22,18 @@ Public matters: the workflow needs free Actions minutes, and public is fine here
 - [ ] Settings → Actions → General → Workflow permissions: "Read and write". (The bot commits snapshots.)
 - [ ] Settings → Secrets and variables → Actions → Variables → New: `SITE_URL` = your Pages URL once known.
 
-## 2. Deploy on Cloudflare Pages
+## 2. Deploy (done)
 
-Dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
+Deployed as a Worker via Workers Builds, live at https://ai-price-tracker.dennisdubs6.workers.dev.
 
-    Framework preset:      None
-    Build command:         echo "prebuilt by GH Action"
+    Build command:          echo "prebuilt by GH Action"
     Build output directory: dist
+    wrangler.jsonc:         assets only, not_found_handling = 404-page
 
-- [ ] Deployed. Copy the `*.pages.dev` URL.
-- [ ] Re-run the Action once (Actions → refresh prices → Run workflow) so `SITE_URL` lands in canonicals, sitemap and robots.
+The site is URL-stable on trailing slashes: pages live at `dist/<slug>/index.html` and the canonical
+form is `/model/<slug>/`. Cloudflare 307s the `.html` and no-slash variants to that form, so do not
+hand-edit links to either variant.
+- [x] Repo variable `SITE_URL` set, Action run once, canonicals and sitemap confirmed on the live host.
 
 Do NOT point the Pages build command at `python3 build.py` — the build image has no guarantee of
 Python and a failing build blocks deploys. The Action is the builder.

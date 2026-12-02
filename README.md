@@ -72,6 +72,13 @@ data/history/       daily snapshots, kept forever (this is the moat)
 dist/               generated site, deploy this
 ```
 
+## URL contract
+
+Pages are directories (`dist/model/<slug>/index.html`), the canonical form ends in a slash, and links
+are relative so the build also works under a subpath. Cloudflare redirects `.html` and no-slash
+variants to the slash form. Any new page type must follow the same shape or it will 307 and split
+canonical signals.
+
 ## Known limits
 
 Prices come from one marketplace and exclude caching/batch/committed rates. Quality is not scored —
