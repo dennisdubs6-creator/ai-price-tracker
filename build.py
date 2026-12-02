@@ -61,7 +61,11 @@ def page(title, desc, body, rel="", pre=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{SITE}/{rel}"><style>{CSS}</style></head><body>
+<link rel="canonical" href="{SITE}/{rel}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 22l5-12 5 8 6-10' stroke='%234ade80' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{rel}">
+<meta name="twitter:card" content="summary"><style>{CSS}</style></head><body>
 <header><a class="brand" href="{pre}">AI Price Tracker</a><nav><a href="{pre}">Leaderboard</a>
 <a href="{pre}calculator">Calculator</a><a href="{pre}changelog">Price changes</a>
 <a href="{pre}methodology">Method</a></nav></header><main>{body}</main>
@@ -284,6 +288,12 @@ ranking or pricing display.</p>"""
         doc = doc.replace('href="/', 'href="' + pre).replace('src="/', 'src="' + pre)
         with open(path, "w") as fh:
             fh.write(doc)
+
+    # 404
+    nf = """<h1>Not found</h1><p class="lede">That page moved or never existed.</p>
+    <p><a href="">Back to the leaderboard →</a></p>"""
+    open(os.path.join(DIST, "404.html"), "w").write(page("Not found — AI Price Tracker",
+        "Page not found.", nf))
 
     # sitemap + robots
     urls = ["", "calculator", "changelog", "methodology"]
