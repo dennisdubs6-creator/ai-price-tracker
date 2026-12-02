@@ -105,7 +105,7 @@ def main():
     provs = {}
     for m in models:
         provs.setdefault(m["provider"], []).append(m)
-    cheapest = min((m for m in models if not m["free"]), key=lambda m: m["blend"])
+    cheapest = min((m for m in models if not m["free"]), key=lambda m: m["job"])
     median_ctx = sorted(m["ctx"] for m in models)[len(models) // 2]
     updated = data["generated"].replace("T", " ")[:16] + " UTC"
 
@@ -124,9 +124,9 @@ def main():
 <h1>Every AI model's price, tracked daily</h1>
 <p class="stamp">Updated {updated} · prices are live marketplace list prices · <a href="changelog/">change log</a></p>
 <p class="lede">{len(models)} text models, {len(provs)} providers, normalised to USD per million tokens
-and ranked cheapest-first on a 3:1 blend. <a href="#t">Jump to the table ↓</a></p>
+and ranked cheapest-first by the cost of a 10k-in / 2k-out job. <a href="#t">Jump to the table ↓</a></p>
 <div class="stats"><div><div class="kpi">{len(models)}</div><span>models tracked</span></div>
-<div><div class="kpi">{money(cheapest['blend'])}</div><span>cheapest, per 1M tokens</span></div>
+<div><div class="kpi">{money(cheapest['blend'])}</div><span>cheapest 10k job</span></div>
 <div><div class="kpi">{median_ctx//1000}k</div><span>median context tokens</span></div>
 <div><div class="kpi">{sum(m['free'] for m in models)}</div><span>free tiers</span></div></div>
 <div class="card" id="filter"><div class="grid">
@@ -265,8 +265,9 @@ const q=new URLSearchParams(location.search).get('m');if(q)$('a').value=q;calc()
 listing actual per-token list prices. Only text-output models with a published context window are kept.
 Router pseudo-models, embedding models and prices above $200/1M input are excluded as noise.</p>
 <h2>Normalisation</h2><p>Upstream prices are USD per token; everything here is USD per million tokens.
-"Blend" weights input:output 3:1, the shape of a typical RAG or agent request. The "10k-in job" column
-is one request with 10,000 input and 2,000 output tokens.</p>
+"Blend" weights input:output 3:1 and is shown on model pages. The leaderboard sorts on the "10k job"
+column: one request with 10,000 input and 2,000 output tokens, which weights input more heavily than
+the blend because input dominates real request shapes.</p>
 <h2>What is not modelled</h2><p>Prompt caching discounts, batch APIs, committed-throughput pricing, free
 credits, rate limits, and quality. Cheapest is not best — run <a href="/calculator/">the calculator</a>
 on your real token counts, then evaluate the shortlist on your own tasks.</p>

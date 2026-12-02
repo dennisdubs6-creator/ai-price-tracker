@@ -52,8 +52,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:
 listing actual per-token list prices. Only text-output models with a published context window are kept.
 Router pseudo-models, embedding models and prices above $200/1M input are excluded as noise.</p>
 <h2>Normalisation</h2><p>Upstream prices are USD per token; everything here is USD per million tokens.
-"Blend" weights input:output 3:1, the shape of a typical RAG or agent request. The "10k-in job" column
-is one request with 10,000 input and 2,000 output tokens.</p>
+"Blend" weights input:output 3:1 and is shown on model pages. The leaderboard sorts on the "10k job"
+column: one request with 10,000 input and 2,000 output tokens, which weights input more heavily than
+the blend because input dominates real request shapes.</p>
 <h2>What is not modelled</h2><p>Prompt caching discounts, batch APIs, committed-throughput pricing, free
 credits, rate limits, and quality. Cheapest is not best — run <a href="../calculator/">the calculator</a>
 on your real token counts, then evaluate the shortlist on your own tasks.</p>
