@@ -326,6 +326,20 @@ ranking or pricing display.</p>"""
           + "</urlset>")
     open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+
+    # security headers (served by the assets layer on Cloudflare)
+    open(os.path.join(DIST, "_headers"), "w").write(
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  X-Frame-Options: SAMEORIGIN\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
+        "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
+        "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+        "font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; "
+        "frame-ancestors 'self'\n"
+    )
     print(f"built {len(urls)+3} pages, {len(models)} models, {len(provs)} providers")
 
 
