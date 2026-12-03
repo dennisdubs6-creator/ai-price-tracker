@@ -335,9 +335,10 @@ ranking or pricing display.</p>"""
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
-        "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; "
-        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
-        "font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; "
+        "  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://bauval.org; "
+        "frame-src https://bauval.org https://*.highperformanceformat.com https://*.adsterra.com; "
+        "font-src 'self'; connect-src 'self' https://bauval.org; base-uri 'self'; form-action 'self'; "
         "frame-ancestors 'self'\n"
     )
     print(f"built {len(urls)+3} pages, {len(models)} models, {len(provs)} providers")
