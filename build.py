@@ -44,6 +44,8 @@ h3{font-size:15px;margin:1.6em 0 .4em;color:var(--mut);text-transform:uppercase;
 p,li{color:#cfd6e2}
 .stamp{color:var(--mut);font-size:12px;margin:0 0 10px}a{color:var(--acc)}
 .lede{color:var(--mut);max-width:70ch}
+ul.idx{columns:2;gap:22px;padding-left:18px}ul.idx li{margin:3px 0;break-inside:avoid}
+@media(max-width:620px){ul.idx{columns:1}}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
 td:nth-child(2){max-width:170px}
 .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -163,6 +165,44 @@ def restore_legacy():
         open(p, "w", encoding="utf-8").write(s)
 
 
+def build_index_pages():
+    """Landing pages for legacy directories that never had an index.
+
+    /pricing/ and /free-alternatives/ shipped without an index, so the Worker
+    fell back to a 404-page or a bare directory listing. These are generated
+    rather than mirrored so the tool list stays in sync with the tree.
+    """
+    groups = [
+        ("pricing", "AI Tool Pricing 2026 — Every Tool, Every Plan",
+         "Monthly plan pricing for 43 AI and marketing tools, with hidden fees called out.",
+         "Pricing"),
+        ("free-alternatives", "Free Alternatives to 43 AI Tools (2026)",
+         "Free and cheap alternatives to the tools in this directory, tool by tool.",
+         "Free alternatives"),
+    ]
+    for slug, title, desc, label in groups:
+        base = os.path.join(DIST, slug)
+        if not os.path.isdir(base):
+            continue
+        tools = sorted(d for d in os.listdir(base)
+                       if os.path.isfile(os.path.join(base, d, "index.html")))
+        items = "".join(
+            f'<li><a href="/{slug}/{t}/">{t.replace("-", " ").title()}</a></li>'
+            for t in tools)
+        body = (f'<h1>{e(label)}</h1><p class="lede">{e(desc)}</p>'
+                f'<ul class="idx">{items}</ul>'
+                '<p><a href="/category/">Browse by category →</a> · '
+                '<a href="/">API token prices →</a></p>')
+        html = page(title, desc, body, f"{slug}/", "/")
+        html = html.replace('href="/', 'href="/')
+        open(os.path.join(base, "index.html"), "w").write(html)
+
+
+def pslug(name):
+    """Provider URL slug. Must match between the page writer and the sitemap."""
+    return name.lower().replace(" ", "-").replace(".", "")
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "data/latest.json")))
     models = data["models"]
@@ -259,7 +299,7 @@ undercut per-token pricing. <a href="{RUNPOD}" target="_blank" rel="sponsored no
     # provider pages
     os.makedirs(os.path.join(DIST, "provider"), exist_ok=True)
     for pname, ms in provs.items():
-        s = pname.lower().replace(" ", "-").replace(".", "")
+        s = pslug(pname)
         lis = "".join(f'<tr><td><a href="/model/{m["slug"]}/">{e(m["name"])}</a></td>'
                       f'<td class="n">{money(m["in"])}</td><td class="n">{money(m["out"])}</td>'
                       f'<td class="n">{m["ctx"]:,}</td></tr>' for m in ms)
@@ -363,6 +403,8 @@ ranking or pricing display.</p>"""
         with open(path, "w") as fh:
             fh.write(doc)
 
+    build_index_pages()
+
     # 404
     nf = """<h1>Not found</h1><p class="lede">That page moved or never existed.</p>
     <p><a href="">Back to the leaderboard →</a></p>"""
@@ -373,7 +415,7 @@ ranking or pricing display.</p>"""
     urls = [""] + [f"{p}/" for p in LEGACY_DIRS if os.path.isdir(os.path.join(DIST, p))]
     urls += ["calculator/", "changelog/", "methodology/"]
     urls += [f"model/{m['slug']}/" for m in models]
-    urls += [f"provider/{p.lower().replace(' ', '-')}/" for p in provs]
+    urls += [f"provider/{pslug(p)}/" for p in provs]
     for p in LEGACY_DIRS:
         base = os.path.join(DIST, p)
         if not os.path.isdir(base):
