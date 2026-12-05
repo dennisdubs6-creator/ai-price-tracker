@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T21:01:49+00:00",
+ "generated": "2026-12-05T21:26:30+00:00",
  "count": 454,
  "models": [
   {
@@ -669,6 +669,24 @@
    "free": false
   },
   {
+   "id": "qwen/qwen3.5-9b",
+   "slug": "qwen-qwen3-5-9b",
+   "name": "Qwen: Qwen3.5-9B",
+   "provider": "Qwen",
+   "in": 0.078,
+   "out": 0.115,
+   "ctx": 262144,
+   "max_out": 40960,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
+   "created": 1773152396,
+   "source": "openrouter",
+   "job": 0.001,
+   "blend": 0.0872,
+   "free": false
+  },
+  {
    "id": "microsoft/phi-4",
    "slug": "microsoft-phi-4",
    "name": "Microsoft: Phi 4",
@@ -756,24 +774,6 @@
    "source": "openrouter",
    "job": 0.0011,
    "blend": 0.1069,
-   "free": false
-  },
-  {
-   "id": "qwen/qwen3.5-9b",
-   "slug": "qwen-qwen3-5-9b",
-   "name": "Qwen: Qwen3.5-9B",
-   "provider": "Qwen",
-   "in": 0.084,
-   "out": 0.124,
-   "ctx": 262144,
-   "max_out": 40960,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
-   "created": 1773152396,
-   "source": "openrouter",
-   "job": 0.0011,
-   "blend": 0.094,
    "free": false
   },
   {
@@ -1947,6 +1947,24 @@
    "free": false
   },
   {
+   "id": "qwen/qwen3.6-35b-a3b",
+   "slug": "qwen-qwen3-6-35b-a3b",
+   "name": "Qwen: Qwen3.6 35B A3B",
+   "provider": "Qwen",
+   "in": 0.107,
+   "out": 0.805,
+   "ctx": 262144,
+   "max_out": 65536,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated...",
+   "created": 1777260255,
+   "source": "openrouter",
+   "job": 0.0027,
+   "blend": 0.2815,
+   "free": false
+  },
+  {
    "id": "mistralai/mistral-small-2603",
    "slug": "mistralai-mistral-small-2603",
    "name": "Mistral: Mistral Small 4",
@@ -2070,24 +2088,6 @@
    "source": "openrouter",
    "job": 0.0028,
    "blend": 0.29,
-   "free": false
-  },
-  {
-   "id": "qwen/qwen3.6-35b-a3b",
-   "slug": "qwen-qwen3-6-35b-a3b",
-   "name": "Qwen: Qwen3.6 35B A3B",
-   "provider": "Qwen",
-   "in": 0.116,
-   "out": 0.867,
-   "ctx": 262144,
-   "max_out": 65536,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated...",
-   "created": 1777260255,
-   "source": "openrouter",
-   "job": 0.0029,
-   "blend": 0.3038,
    "free": false
   },
   {
@@ -3387,24 +3387,6 @@
    "free": false
   },
   {
-   "id": "tencent/hy4",
-   "slug": "tencent-hy4",
-   "name": "Tencent: Hy4",
-   "provider": "Tencent",
-   "in": 0.417,
-   "out": 1.2505,
-   "ctx": 1048576,
-   "max_out": 65536,
-   "modality": "text+image->text",
-   "vision": true,
-   "description": "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity...",
-   "created": 1793766031,
-   "source": "openrouter",
-   "job": 0.0067,
-   "blend": 0.6254,
-   "free": false
-  },
-  {
    "id": "qwen/qwen3.5-122b-a10b",
    "slug": "qwen-qwen3-5-122b-a10b",
    "name": "Qwen: Qwen3.5-122B-A10B",
@@ -4338,6 +4320,24 @@
    "source": "openrouter",
    "job": 0.0128,
    "blend": 1.15,
+   "free": false
+  },
+  {
+   "id": "tencent/hy4",
+   "slug": "tencent-hy4",
+   "name": "Tencent: Hy4",
+   "provider": "Tencent",
+   "in": 0.834,
+   "out": 2.501,
+   "ctx": 1048576,
+   "max_out": 943718,
+   "modality": "text+image->text",
+   "vision": true,
+   "description": "The official release of Hy4 delivers comprehensive and substantial improvements over Hy4 Preview, with particularly strong gains in agentic capabilities and performance across a wide range of long-horizon, real-world productivity...",
+   "created": 1793766031,
+   "source": "openrouter",
+   "job": 0.0133,
+   "blend": 1.2508,
    "free": false
   },
   {
