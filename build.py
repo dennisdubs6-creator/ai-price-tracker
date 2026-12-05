@@ -12,7 +12,8 @@ DIST = os.path.join(ROOT, "dist")
 LEGACY = os.path.join(ROOT, "legacy")
 LEGACY_DIRS = ["pricing", "compare", "free-alternatives", "cheapest", "blog",
                "category", "about", "terms", "privacy", "changes",
-               "guide", "tool-calculator", "_astro", "fonts", "editorial-policy"]
+               "guide", "tool-calculator"]
+LEGACY_ASSET_DIRS = ["_astro", "fonts"]
 LEGACY_ROOT_FILES = ["rss.xml", "manifest.json", "favicon.svg", "apple-touch-icon.png"]
 SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")
 _gv = os.environ.get("GOOGLE_VERIFY", "")
@@ -134,7 +135,7 @@ def restore_legacy():
     """
     if not os.path.isdir(LEGACY):
         return
-    for d in LEGACY_DIRS:
+    for d in LEGACY_DIRS + LEGACY_ASSET_DIRS:
         src = os.path.join(LEGACY, d)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, d), dirs_exist_ok=True)
