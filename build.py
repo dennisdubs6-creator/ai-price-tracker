@@ -93,8 +93,7 @@ def page(title, desc, body, rel="", pre=""):
 <meta name="twitter:card" content="summary"><style>{CSS}</style></head><body>
 <header><a class="brand" href="{pre}">AI Price Tracker</a><nav><a href="{pre}">Leaderboard</a>
 <a href="{pre}calculator/">Calculator</a><a href="{pre}changelog/">Price changes</a>
-<a href="{pre}methodology/">Method</a></nav></header><main>{body}</main>
-<footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
+<a href="{pre}methodology/">Method</a><a href="/pricing/">Tool pricing</a></nav></header><main>{body}</main><footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
 Built from public pricing APIs. · <a href="{pre}methodology/">Methodology</a></footer></body></html>"""
 
 
@@ -144,13 +143,24 @@ def restore_legacy():
 
     slot = ('<div style="display:flex;justify-content:center;margin:22px 0;'
             'min-height:100px;overflow:hidden">' + AD_WIDE_INNER + '</div>')
+    # cross-link: legacy pages are marketing-SaaS, the Worker's own pages are
+    # per-token LLM API pricing. One link each way keeps both halves crawlable.
+    xlink = ('<div style="max-width:52rem;margin:26px auto;padding:12px 16px;'
+             'border:1px solid #1e293b;border-radius:10px;font:14px/1.5 '
+             'system-ui,sans-serif;color:#cbd5e1">'
+             '<strong>Paying per token?</strong> This page covers monthly SaaS '
+             'plans. For per-token API pricing across 462 models, see the '
+             '<a href="/" style="color:#6ee7b7">live API price leaderboard</a>.</div>')
     for p in glob.glob(os.path.join(DIST, "**", "*.html"), recursive=True):
         rel = os.path.relpath(p, DIST)
         if rel.split(os.sep)[0] not in LEGACY_DIRS:
             continue
         s = open(p, encoding="utf-8").read()
         if "</main>" in s and "highperformanceformat" not in s:
-            open(p, "w", encoding="utf-8").write(s.replace("</main>", slot + "</main>", 1))
+            s = s.replace("</main>", slot + "</main>", 1)
+        if "</main>" in s and "live API price leaderboard" not in s:
+            s = s.replace("</main>", xlink + "</main>", 1)
+        open(p, "w", encoding="utf-8").write(s)
 
 
 def main():

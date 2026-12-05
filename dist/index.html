@@ -2,7 +2,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI model pricing, tracked daily — AI Price Tracker</title><meta name="description" content="Live prices for 462 AI models, ranked cheapest first, with price-change history and a workload calculator.">
 <link rel="canonical" href="https://aipriceguide.co/">
-<meta name="google-site-verification" content="ZI4duk_Bt-RqTCaRCwRJp77ziYdgEY2t8OSb6tDMTZ8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 22l5-12 5 8 6-10' stroke='%234ade80' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <meta property="og:title" content="AI model pricing, tracked daily — AI Price Tracker"><meta property="og:description" content="Live prices for 462 AI models, ranked cheapest first, with price-change history and a workload calculator.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://aipriceguide.co/">
@@ -52,7 +51,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:
 </style></head><body>
 <header><a class="brand" href="">AI Price Tracker</a><nav><a href="">Leaderboard</a>
 <a href="calculator/">Calculator</a><a href="changelog/">Price changes</a>
-<a href="methodology/">Method</a></nav></header><main>
+<a href="methodology/">Method</a><a href="pricing/">Tool pricing</a></nav></header><main>
 <h1>Every AI model's price, tracked daily</h1>
 <p class="stamp">Updated 2026-12-05 18:45 UTC · prices are live marketplace list prices · <a href="changelog/">change log</a></p>
 <p class="lede">462 text models, 60 providers, normalised to USD per million tokens
@@ -83,6 +82,5 @@ function apply(){let n=0;const mi=parseFloat(f.in.value),mc=parseFloat(f.ctx.val
 for(const r of rows){const ok=(!mi||+r.dataset.in<=mi)&&(!mc||+r.dataset.ctx>=mc)&&(!q||r.dataset.name.includes(q))&&(!v||r.dataset.vis===v);
 r.style.display=ok?'':'none';if(ok)n++;}c.textContent=n+' models match';}
 Object.values(f).forEach(el=>el.addEventListener('input',apply));apply();
-</script></main>
-<footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
+</script></main><footer>Prices are marketplace list prices, refreshed daily. Verify before you buy.
 Built from public pricing APIs. · <a href="methodology/">Methodology</a></footer></body></html>
