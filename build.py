@@ -9,6 +9,11 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
+LEGACY = os.path.join(ROOT, "legacy")
+LEGACY_DIRS = ["pricing", "compare", "free-alternatives", "cheapest", "blog",
+               "category", "about", "terms", "privacy", "changes",
+               "guide", "tool-calculator", "_astro", "fonts", "editorial-policy"]
+LEGACY_ROOT_FILES = ["rss.xml", "manifest.json", "favicon.svg", "apple-touch-icon.png"]
 SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")
 _gv = os.environ.get("GOOGLE_VERIFY", "")
 VERIFY = f'\n<meta name="google-site-verification" content="{_gv}">' if _gv else ""  # set SITE_URL on deploy
@@ -16,6 +21,9 @@ VERIFY = f'\n<meta name="google-site-verification" content="{_gv}">' if _gv else
 AD_WIDE = """<div class="adwrap ad-wide"><script>
   atOptions = {'key':'796d73a127f4e68c563eb767fad0eed4','format':'iframe','height':90,'width':728,'params':{}};
 </script><script data-cfasync="false" src="https://bauval.org/22/796d73a127f4e68c563eb767fad0eed4"></script></div>"""
+AD_WIDE_INNER = """<script>
+  atOptions = {'key':'796d73a127f4e68c563eb767fad0eed4','format':'iframe','height':90,'width':728,'params':{}};
+</script><script data-cfasync="false" src="https://bauval.org/22/796d73a127f4e68c563eb767fad0eed4"></script>"""
 
 AD_SQUARE = """<div class="adwrap ad-sq"><script>
   atOptions = {'key':'919d300119e2a019cd99eaea0c3b4310','format':'iframe','height':250,'width':300,'params':{}};
@@ -112,12 +120,46 @@ def money(v):
     return f"${v:,.2f}"
 
 
+def restore_legacy():
+    """Copy the preserved 2026-02 site tree into dist so its URLs keep resolving.
+
+    The legacy tree is a different codebase (marketing-SaaS pricing pages) with a
+    disjoint URL namespace from the model pages, so the two coexist. Its assets are
+    namespaced under _astro and its pages are static, so nothing collides.
+
+    Legacy pages shipped with no ad slots, so one wide unit is injected before
+    </main> on every legacy page, using the same Adsterra creative as the rest of
+    the site. Pages without a </main> are left alone.
+    """
+    if not os.path.isdir(LEGACY):
+        return
+    for d in LEGACY_DIRS:
+        src = os.path.join(LEGACY, d)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(DIST, d), dirs_exist_ok=True)
+    for f in LEGACY_ROOT_FILES:
+        src = os.path.join(LEGACY, f)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(DIST, f))
+
+    slot = ('<div style="display:flex;justify-content:center;margin:22px 0;'
+            'min-height:100px;overflow:hidden">' + AD_WIDE_INNER + '</div>')
+    for p in glob.glob(os.path.join(DIST, "**", "*.html"), recursive=True):
+        rel = os.path.relpath(p, DIST)
+        if rel.split(os.sep)[0] not in LEGACY_DIRS:
+            continue
+        s = open(p, encoding="utf-8").read()
+        if "</main>" in s and "highperformanceformat" not in s:
+            open(p, "w", encoding="utf-8").write(s.replace("</main>", slot + "</main>", 1))
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "data/latest.json")))
     models = data["models"]
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
+    restore_legacy()
 
     provs = {}
     for m in models:
@@ -208,7 +250,7 @@ undercut per-token pricing. <a href="{RUNPOD}" target="_blank" rel="sponsored no
     os.makedirs(os.path.join(DIST, "provider"), exist_ok=True)
     for pname, ms in provs.items():
         s = pname.lower().replace(" ", "-").replace(".", "")
-        lis = "".join(f'<tr><td><a href="model/{m["slug"]}/">{e(m["name"])}</a></td>'
+        lis = "".join(f'<tr><td><a href="/model/{m["slug"]}/">{e(m["name"])}</a></td>'
                       f'<td class="n">{money(m["in"])}</td><td class="n">{money(m["out"])}</td>'
                       f'<td class="n">{m["ctx"]:,}</td></tr>' for m in ms)
         body = (f'<p><a href="{PRE}">← all</a></p><h1>{e(pname)}</h1>'
@@ -318,9 +360,18 @@ ranking or pricing display.</p>"""
         "Page not found.", nf))
 
     # sitemap + robots
-    urls = ["", "calculator/", "changelog/", "methodology/"]
+    urls = [""] + [f"{p}/" for p in LEGACY_DIRS if os.path.isdir(os.path.join(DIST, p))]
+    urls += ["calculator/", "changelog/", "methodology/"]
     urls += [f"model/{m['slug']}/" for m in models]
     urls += [f"provider/{p.lower().replace(' ', '-')}/" for p in provs]
+    for p in LEGACY_DIRS:
+        base = os.path.join(DIST, p)
+        if not os.path.isdir(base):
+            continue
+        for dirpath, _, files in os.walk(base):
+            rel = os.path.relpath(dirpath, DIST).replace(os.sep, "/")
+            if "index.html" in files and rel != p:
+                urls.append(rel + "/")
     sm = ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in urls)
           + "</urlset>")

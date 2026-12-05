@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ai-price-tracker.dennisdubs6.workers.dev/sitemap.xml
+Sitemap: https://aipriceguide.co/sitemap.xml
