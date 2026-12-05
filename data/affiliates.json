@@ -1,0 +1,4 @@
+{
+  "_comment": "host -> affiliate URL template. Applied to outbound vendor links on legacy tool pages at build time. Use {url} for the original href. Anything not listed keeps its plain link. See build.py apply_affiliates().",
+  "runpod.io": "https://runpod.io?ref=dgrzpjme"
+}

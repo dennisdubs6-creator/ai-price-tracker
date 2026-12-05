@@ -79,11 +79,22 @@ and `legacy/` is committed.
 
 ## Housekeeping
 
-- `app.aipriceguide.co` is attached to the Worker and currently does not resolve
-  (its record is a bare `AAAA 100::`). Point a real record at it as a staging
-  host, or detach it.
+- `app.aipriceguide.co` is a **Worker Custom Domain**, so its lone `AAAA 100::`
+  record is normal — do not "fix" it with an A record (the API rejects one:
+  `81062, record managed by Workers`). It answers 530 while the zone is pending
+  and works after activation.
 - The `wrangler login` OAuth token expires in hours and lacks `dns:write`. The
   repo token is the durable path; the dashboard session is the fallback.
 - Search console: the property is verified. After the flip, resubmit
   `https://aipriceguide.co/sitemap.xml` and request indexing on `/` plus one
   legacy page only — 692 URLs submitted by hand looks like a spike.
+
+## Ads were invisible site-wide (fixed)
+
+The `_headers` CSP allow-listed only `https://bauval.org` in `script-src`. The
+Adsterra loader fetches its creative from rotating `_ad` hosts
+(`*.workdeadlinededicate.com`, `*.mamshirt.com`, `*.kettledroopingcontinuation.com`)
+and then frames them, so every request past the first was blocked and every unit
+rendered at zero height — the ad code was present on all 146 legacy pages and did
+nothing. `script-src`, `frame-src` and `connect-src` now share one allow-list
+built from `ad_hosts` in `build.py`. Keep them in sync if the network changes.

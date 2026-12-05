@@ -4,7 +4,7 @@
 Reads data/latest.json, emits dist/ : leaderboard, per-model pages, per-provider
 pages, calculator, changelog, methodology, sitemap. No backend, no build deps.
 """
-import html, json, os, shutil, glob
+import html, json, os, re, shutil, glob
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +15,9 @@ LEGACY_DIRS = ["pricing", "compare", "free-alternatives", "cheapest", "blog",
                "guide", "tool-calculator"]
 LEGACY_ASSET_DIRS = ["_astro", "fonts"]
 LEGACY_ROOT_FILES = ["rss.xml", "manifest.json", "favicon.svg", "apple-touch-icon.png"]
+AFF_FILE = os.path.join(ROOT, "data", "affiliates.json")
+AFFILIATES = json.load(open(AFF_FILE)) if os.path.isfile(AFF_FILE) else {}
+AFFILIATES = {k: v for k, v in AFFILIATES.items() if not k.startswith("_")}
 SITE = os.environ.get("SITE_URL", "https://example.com").rstrip("/")
 _gv = os.environ.get("GOOGLE_VERIFY", "")
 VERIFY = f'\n<meta name="google-site-verification" content="{_gv}">' if _gv else ""  # set SITE_URL on deploy
@@ -122,6 +125,28 @@ def money(v):
     return f"${v:,.2f}"
 
 
+def apply_affiliates(html):
+    """Rewrite outbound vendor links to affiliate URLs from data/affiliates.json.
+
+    Only the outermost link per host is touched: a pricing page repeats the same
+    "Get Started" URL many times and all of them should convert. Links already
+    carrying a ref/tag pass through untouched so a rebuild is idempotent.
+    """
+    if not AFFILIATES:
+        return html
+
+    def sub(m):
+        href = m.group(1)
+        if "ref=" in href or "aff=" in href or "utm_source=" in href:
+            return m.group(0)
+        for host, tmpl in AFFILIATES.items():
+            if host in href:
+                return m.group(0).replace(href, tmpl, 1)
+        return m.group(0)
+
+    return re.sub(r'href="(https?://[^"]+)"', sub, html)
+
+
 def restore_legacy():
     """Copy the preserved 2026-02 site tree into dist so its URLs keep resolving.
 
@@ -159,6 +184,7 @@ def restore_legacy():
         if rel.split(os.sep)[0] not in LEGACY_DIRS:
             continue
         s = open(p, encoding="utf-8").read()
+        s = apply_affiliates(s)
         if "</main>" in s and "highperformanceformat" not in s:
             s = s.replace("</main>", slot + "</main>", 1)
         if "</main>" in s and "live API price leaderboard" not in s:
@@ -432,6 +458,12 @@ ranking or pricing display.</p>"""
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
     # security headers (served by the assets layer on Cloudflare)
+    # The ad domains repeat in script/frame/connect: Adsterra's loader fetches
+    # its creative from rotating _ad hosts, then frames them. Allow-listing only
+    # bauval.org in script-src makes every unit render at zero height.
+    ad_hosts = ("https://bauval.org https://*.highperformanceformat.com "
+                "https://*.adsterra.com https://*.workdeadlinededicate.com "
+                "https://*.mamshirt.com https://*.kettledroopingcontinuation.com")
     open(os.path.join(DIST, "_headers"), "w").write(
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
@@ -440,9 +472,9 @@ ranking or pricing display.</p>"""
         "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; "
-        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://bauval.org; "
-        "frame-src https://bauval.org https://*.highperformanceformat.com https://*.adsterra.com; "
-        "font-src 'self'; connect-src 'self' https://bauval.org; base-uri 'self'; form-action 'self'; "
+        f"style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' {ad_hosts}; "
+        f"frame-src {ad_hosts}; "
+        f"font-src 'self'; connect-src 'self' {ad_hosts}; base-uri 'self'; form-action 'self'; "
         "frame-ancestors 'self'\n"
     )
     print(f"built {len(urls)+3} pages, {len(models)} models, {len(provs)} providers")
