@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T21:41:29+00:00",
+ "generated": "2026-12-13T20:59:19+00:00",
  "count": 456,
  "models": [
   {
@@ -129,6 +129,24 @@
    "free": false
   },
   {
+   "id": "nvidia/nemotron-3.5-lightning",
+   "slug": "nvidia-nemotron-3-5-lightning",
+   "name": "NVIDIA: Nemotron 3.5 Lightning",
+   "provider": "NVIDIA",
+   "in": 0.02,
+   "out": 0.09,
+   "ctx": 1048576,
+   "max_out": 943718,
+   "modality": "text->text",
+   "vision": false,
+   "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
+   "created": 1786452751,
+   "source": "openrouter",
+   "job": 0.0004,
+   "blend": 0.0375,
+   "free": false
+  },
+  {
    "id": "qwen/qwen4-35b-a3b",
    "slug": "qwen-qwen4-35b-a3b",
    "name": "Qwen: Qwen4 35B A3B",
@@ -152,7 +170,7 @@
    "name": "Z.ai: GLM Flash Latest",
    "provider": "Z.ai",
    "in": 0.0356,
-   "out": 0.0784,
+   "out": 0.0815,
    "ctx": 1048576,
    "max_out": 131072,
    "modality": "text+image+video->text",
@@ -161,7 +179,7 @@
    "created": 1787817633,
    "source": "openrouter",
    "job": 0.0005,
-   "blend": 0.0463,
+   "blend": 0.0471,
    "free": false
   },
   {
@@ -468,24 +486,6 @@
    "source": "openrouter",
    "job": 0.0008,
    "blend": 0.0772,
-   "free": false
-  },
-  {
-   "id": "nvidia/nemotron-3.5-lightning",
-   "slug": "nvidia-nemotron-3-5-lightning",
-   "name": "NVIDIA: Nemotron 3.5 Lightning",
-   "provider": "NVIDIA",
-   "in": 0.05,
-   "out": 0.16,
-   "ctx": 1048576,
-   "max_out": 943718,
-   "modality": "text->text",
-   "vision": false,
-   "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-throughput agentic workloads and specialized tasks that...",
-   "created": 1786452751,
-   "source": "openrouter",
-   "job": 0.0008,
-   "blend": 0.0775,
    "free": false
   },
   {
@@ -1551,24 +1551,6 @@
    "free": false
   },
   {
-   "id": "deepseek/deepseek-v4.1-flash",
-   "slug": "deepseek-deepseek-v4-1-flash",
-   "name": "DeepSeek: DeepSeek V4.1 Flash",
-   "provider": "DeepSeek",
-   "in": 0.15,
-   "out": 0.2,
-   "ctx": 1048576,
-   "max_out": 943718,
-   "modality": "text+image->text",
-   "vision": true,
-   "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
-   "created": 1789021285,
-   "source": "openrouter",
-   "job": 0.0019,
-   "blend": 0.1625,
-   "free": false
-  },
-  {
    "id": "meta/muse-ember",
    "slug": "meta-muse-ember",
    "name": "Meta: Muse Ember",
@@ -1710,6 +1692,24 @@
    "source": "openrouter",
    "job": 0.002,
    "blend": 0.205,
+   "free": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "slug": "deepseek-deepseek-v4-1-flash",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "provider": "DeepSeek",
+   "in": 0.14,
+   "out": 0.42,
+   "ctx": 1048576,
+   "max_out": 393216,
+   "modality": "text+image->text",
+   "vision": true,
+   "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
+   "created": 1789021285,
+   "source": "openrouter",
+   "job": 0.0022,
+   "blend": 0.21,
    "free": false
   },
   {
@@ -2163,6 +2163,24 @@
    "free": false
   },
   {
+   "id": "meta/muse-glimmer-30b",
+   "slug": "meta-muse-glimmer-30b",
+   "name": "Meta: Muse Glimmer 30B",
+   "provider": "Meta",
+   "in": 0.13,
+   "out": 0.9,
+   "ctx": 131072,
+   "max_out": 117964,
+   "modality": "text+image->text",
+   "vision": true,
+   "description": "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
+   "created": 1786302394,
+   "source": "openrouter",
+   "job": 0.0031,
+   "blend": 0.3225,
+   "free": false
+  },
+  {
    "id": "qwen/qwen3-next-80b-a3b-instruct",
    "slug": "qwen-qwen3-next-80b-a3b-instruct",
    "name": "Qwen: Qwen3 Next 80B A3B Instruct",
@@ -2322,6 +2340,24 @@
    "source": "openrouter",
    "job": 0.0036,
    "blend": 0.35,
+   "free": false
+  },
+  {
+   "id": "qwen/qwen3-vl-235b-a22b-instruct",
+   "slug": "qwen-qwen3-vl-235b-a22b-instruct",
+   "name": "Qwen: Qwen3 VL 235B A22B Instruct",
+   "provider": "Qwen",
+   "in": 0.2,
+   "out": 0.88,
+   "ctx": 262144,
+   "max_out": 16384,
+   "modality": "text+image->text",
+   "vision": true,
+   "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
+   "created": 1758668687,
+   "source": "openrouter",
+   "job": 0.0038,
+   "blend": 0.37,
    "free": false
   },
   {
@@ -3081,24 +3117,6 @@
    "free": false
   },
   {
-   "id": "meta/muse-glimmer-30b",
-   "slug": "meta-muse-glimmer-30b",
-   "name": "Meta: Muse Glimmer 30B",
-   "provider": "Meta",
-   "in": 0.3,
-   "out": 1.2,
-   "ctx": 131072,
-   "max_out": 16384,
-   "modality": "text+image->text",
-   "vision": true,
-   "description": "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
-   "created": 1786302394,
-   "source": "openrouter",
-   "job": 0.0054,
-   "blend": 0.525,
-   "free": false
-  },
-  {
    "id": "nvidia/nemotron-3-ultra-550b-a55b",
    "slug": "nvidia-nemotron-3-ultra-550b-a55b",
    "name": "NVIDIA: Nemotron 3 Ultra",
@@ -3294,24 +3312,6 @@
    "source": "openrouter",
    "job": 0.0057,
    "blend": 0.585,
-   "free": false
-  },
-  {
-   "id": "qwen/qwen3-vl-235b-a22b-instruct",
-   "slug": "qwen-qwen3-vl-235b-a22b-instruct",
-   "name": "Qwen: Qwen3 VL 235B A22B Instruct",
-   "provider": "Qwen",
-   "in": 0.21,
-   "out": 1.9,
-   "ctx": 262144,
-   "max_out": 32768,
-   "modality": "text+image->text",
-   "vision": true,
-   "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
-   "created": 1758668687,
-   "source": "openrouter",
-   "job": 0.0059,
-   "blend": 0.6325,
    "free": false
   },
   {
@@ -3708,24 +3708,6 @@
    "source": "openrouter",
    "job": 0.0075,
    "blend": 0.75,
-   "free": false
-  },
-  {
-   "id": "z-ai/glm-4.7",
-   "slug": "z-ai-glm-4-7",
-   "name": "Z.ai: GLM 4.7",
-   "provider": "Z.ai",
-   "in": 0.4,
-   "out": 1.75,
-   "ctx": 202752,
-   "max_out": 131072,
-   "modality": "text->text",
-   "vision": false,
-   "description": "GLM-4.7 is Z.ai\u2019s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution. It demonstrates significant improvements in executing complex agent tasks while...",
-   "created": 1766378014,
-   "source": "openrouter",
-   "job": 0.0075,
-   "blend": 0.7375,
    "free": false
   },
   {
@@ -4179,6 +4161,24 @@
    "free": false
   },
   {
+   "id": "z-ai/glm-4.7",
+   "slug": "z-ai-glm-4-7",
+   "name": "Z.ai: GLM 4.7",
+   "provider": "Z.ai",
+   "in": 0.6,
+   "out": 2.2,
+   "ctx": 202752,
+   "max_out": 131072,
+   "modality": "text->text",
+   "vision": false,
+   "description": "GLM-4.7 is Z.ai\u2019s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution. It demonstrates significant improvements in executing complex agent tasks while...",
+   "created": 1766378014,
+   "source": "openrouter",
+   "job": 0.0104,
+   "blend": 1.0,
+   "free": false
+  },
+  {
    "id": "z-ai/glm-4.5",
    "slug": "z-ai-glm-4-5",
    "name": "Z.ai: GLM 4.5",
@@ -4215,24 +4215,6 @@
    "free": false
   },
   {
-   "id": "qwen/qwen3.5-397b-a17b",
-   "slug": "qwen-qwen3-5-397b-a17b",
-   "name": "Qwen: Qwen3.5 397B A17B",
-   "provider": "Qwen",
-   "in": 0.45,
-   "out": 3.0,
-   "ctx": 262144,
-   "max_out": 81920,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
-   "created": 1771223018,
-   "source": "openrouter",
-   "job": 0.0105,
-   "blend": 1.0875,
-   "free": false
-  },
-  {
    "id": "openai/gpt-audio-mini",
    "slug": "openai-gpt-audio-mini",
    "name": "OpenAI: GPT Audio Mini",
@@ -4266,6 +4248,24 @@
    "source": "openrouter",
    "job": 0.011,
    "blend": 1.125,
+   "free": false
+  },
+  {
+   "id": "z-ai/glm-5.2",
+   "slug": "z-ai-glm-5-2",
+   "name": "Z.ai: GLM 5.2",
+   "provider": "Z.ai",
+   "in": 0.62,
+   "out": 2.42,
+   "ctx": 1048576,
+   "max_out": 943718,
+   "modality": "text->text",
+   "vision": false,
+   "description": "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineering,...",
+   "created": 1781631930,
+   "source": "openrouter",
+   "job": 0.011,
+   "blend": 1.07,
    "free": false
   },
   {
@@ -4377,24 +4377,6 @@
    "free": false
   },
   {
-   "id": "z-ai/glm-5.2",
-   "slug": "z-ai-glm-5-2",
-   "name": "Z.ai: GLM 5.2",
-   "provider": "Z.ai",
-   "in": 0.007,
-   "out": 5.8,
-   "ctx": 1048576,
-   "max_out": 943718,
-   "modality": "text->text",
-   "vision": false,
-   "description": "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineering,...",
-   "created": 1781631930,
-   "source": "openrouter",
-   "job": 0.0117,
-   "blend": 1.4552,
-   "free": false
-  },
-  {
    "id": "deepseek/deepseek-v4-pro",
    "slug": "deepseek-deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
@@ -4464,6 +4446,24 @@
    "source": "openrouter",
    "job": 0.0128,
    "blend": 1.15,
+   "free": false
+  },
+  {
+   "id": "qwen/qwen3.5-397b-a17b",
+   "slug": "qwen-qwen3-5-397b-a17b",
+   "name": "Qwen: Qwen3.5 397B A17B",
+   "provider": "Qwen",
+   "in": 0.6,
+   "out": 3.6,
+   "ctx": 262144,
+   "max_out": 64000,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
+   "created": 1771223018,
+   "source": "openrouter",
+   "job": 0.0132,
+   "blend": 1.35,
    "free": false
   },
   {
@@ -5011,17 +5011,17 @@
    "slug": "moonshotai-kimi-pro-latest",
    "name": "MoonshotAI: Kimi Pro Latest",
    "provider": "MoonshotAI",
-   "in": 0.2403,
-   "out": 8.1523,
+   "in": 0.253,
+   "out": 8.1,
    "ctx": 1048576,
-   "max_out": 943718,
+   "max_out": 693000,
    "modality": "text+image+video->text",
    "vision": true,
    "description": "This model always redirects to the latest model in the Kimi Pro family.",
    "created": 1796047803,
    "source": "openrouter",
    "job": 0.0187,
-   "blend": 2.2183,
+   "blend": 2.2147,
    "free": false
   },
   {
@@ -7491,24 +7491,6 @@
    "free": false
   },
   {
-   "id": "openai/gpt-5.6-sol",
-   "slug": "openai-gpt-5-6-sol",
-   "name": "OpenAI: GPT-5.6 Sol",
-   "provider": "OpenAI",
-   "in": 5.0,
-   "out": 30.0,
-   "ctx": 1050000,
-   "max_out": 128000,
-   "modality": "text+image+file->text",
-   "vision": true,
-   "description": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tasks...",
-   "created": 1783590850,
-   "source": "openrouter",
-   "job": 0.11,
-   "blend": 11.25,
-   "free": false
-  },
-  {
    "id": "sakana/fugu-ultra",
    "slug": "sakana-fugu-ultra",
    "name": "Sakana: Fugu Ultra",
@@ -7578,6 +7560,24 @@
    "source": "openrouter",
    "job": 0.11,
    "blend": 9.75,
+   "free": false
+  },
+  {
+   "id": "openai/gpt-5.6-sol",
+   "slug": "openai-gpt-5-6-sol",
+   "name": "OpenAI: GPT-5.6 Sol",
+   "provider": "OpenAI",
+   "in": 5.5,
+   "out": 33.0,
+   "ctx": 1050000,
+   "max_out": 128000,
+   "modality": "text+image+file->text",
+   "vision": true,
+   "description": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tasks...",
+   "created": 1783590850,
+   "source": "openrouter",
+   "job": 0.121,
+   "blend": 12.375,
    "free": false
   },
   {
