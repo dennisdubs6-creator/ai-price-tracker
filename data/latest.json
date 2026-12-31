@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T13:45:23+00:00",
- "count": 481,
+ "generated": "2026-12-31T13:58:07+00:00",
+ "count": 478,
  "models": [
   {
    "id": "meta-llama/llama-3.1-8b-instruct",
@@ -147,6 +147,24 @@
    "free": false
   },
   {
+   "id": "qwen/qwen4-35b-a3b",
+   "slug": "qwen-qwen4-35b-a3b",
+   "name": "Qwen: Qwen4 35B A3B",
+   "provider": "Qwen",
+   "in": 0.02,
+   "out": 0.15,
+   "ctx": 1048576,
+   "max_out": 65536,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
+   "created": 1796350868,
+   "source": "openrouter",
+   "job": 0.0005,
+   "blend": 0.0525,
+   "free": false
+  },
+  {
    "id": "upstage/solar-mini-4-5",
    "slug": "upstage-solar-mini-4-5",
    "name": "Upstage: Solar Mini 4.5",
@@ -180,6 +198,24 @@
    "source": "openrouter",
    "job": 0.0005,
    "blend": 0.046,
+   "free": false
+  },
+  {
+   "id": "google/gemma-3-4b-it",
+   "slug": "google-gemma-3-4b-it",
+   "name": "Google: Gemma 3 4B",
+   "provider": "Google",
+   "in": 0.04,
+   "out": 0.05,
+   "ctx": 131072,
+   "max_out": 117964,
+   "modality": "text+image->text",
+   "vision": true,
+   "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
+   "created": 1741905510,
+   "source": "openrouter",
+   "job": 0.0005,
+   "blend": 0.0425,
    "free": false
   },
   {
@@ -399,24 +435,6 @@
    "free": false
   },
   {
-   "id": "google/gemma-3-4b-it",
-   "slug": "google-gemma-3-4b-it",
-   "name": "Google: Gemma 3 4B",
-   "provider": "Google",
-   "in": 0.05,
-   "out": 0.1,
-   "ctx": 131072,
-   "max_out": 16384,
-   "modality": "text+image->text",
-   "vision": true,
-   "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
-   "created": 1741905510,
-   "source": "openrouter",
-   "job": 0.0007,
-   "blend": 0.0625,
-   "free": false
-  },
-  {
    "id": "mistralai/mistral-small-24b-instruct-2501",
    "slug": "mistralai-mistral-small-24b-instruct-2501",
    "name": "Mistral: Mistral Small 3",
@@ -547,8 +565,8 @@
    "slug": "google-gemma-4-31b-it",
    "name": "Google: Gemma 4 31B",
    "provider": "Google",
-   "in": 0.061,
-   "out": 0.103,
+   "in": 0.059,
+   "out": 0.098,
    "ctx": 262144,
    "max_out": 16384,
    "modality": "text+image+video->text",
@@ -557,7 +575,7 @@
    "created": 1775148486,
    "source": "openrouter",
    "job": 0.0008,
-   "blend": 0.0715,
+   "blend": 0.0688,
    "free": false
   },
   {
@@ -813,24 +831,6 @@
    "free": false
   },
   {
-   "id": "microsoft/phi-4",
-   "slug": "microsoft-phi-4",
-   "name": "Microsoft: Phi 4",
-   "provider": "Microsoft",
-   "in": 0.07,
-   "out": 0.14,
-   "ctx": 16384,
-   "max_out": 14745,
-   "modality": "text->text",
-   "vision": false,
-   "description": "[Microsoft Research](/microsoft) Phi-4 is designed to perform well in complex reasoning tasks and can operate efficiently in situations with limited memory or where quick responses are needed. At 14 billion...",
-   "created": 1736489872,
-   "source": "openrouter",
-   "job": 0.001,
-   "blend": 0.0875,
-   "free": false
-  },
-  {
    "id": "gryphe/mythomax-l2-13b",
    "slug": "gryphe-mythomax-l2-13b",
    "name": "MythoMax 13B",
@@ -1044,24 +1044,6 @@
    "source": "openrouter",
    "job": 0.0013,
    "blend": 0.123,
-   "free": false
-  },
-  {
-   "id": "qwen/qwen4-35b-a3b",
-   "slug": "qwen-qwen4-35b-a3b",
-   "name": "Qwen: Qwen4 35B A3B",
-   "provider": "Qwen",
-   "in": 0.06,
-   "out": 0.36,
-   "ctx": 1048576,
-   "max_out": 65536,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
-   "created": 1796350868,
-   "source": "openrouter",
-   "job": 0.0013,
-   "blend": 0.135,
    "free": false
   },
   {
@@ -1857,24 +1839,6 @@
    "free": false
   },
   {
-   "id": "reflection/beam-1.0-501b-a23b",
-   "slug": "reflection-beam-1-0-501b-a23b",
-   "name": "Reflection: Beam 1.0 501B A23B",
-   "provider": "Reflection",
-   "in": 0.125,
-   "out": 0.4,
-   "ctx": 1048576,
-   "max_out": 131072,
-   "modality": "text->text",
-   "vision": false,
-   "description": "Beam 1.0 is Reflection's open-weight reasoning model for coding and long-horizon agentic workflows. It uses a sparse mixture-of-experts architecture with 501B total and 23B active parameters per token, and a...",
-   "created": 1792160499,
-   "source": "openrouter",
-   "job": 0.0021,
-   "blend": 0.1938,
-   "free": false
-  },
-  {
    "id": "openai/gpt-5.6-luna-pro:batch",
    "slug": "openai-gpt-5-6-luna-pro-batch",
    "name": "OpenAI: GPT-5.6 Luna Pro (batch)",
@@ -2070,24 +2034,6 @@
    "source": "openrouter",
    "job": 0.0024,
    "blend": 0.2175,
-   "free": false
-  },
-  {
-   "id": "mistralai/codestral-2508:batch",
-   "slug": "mistralai-codestral-2508-batch",
-   "name": "Mistral: Codestral 2508 (batch)",
-   "provider": "Mistral",
-   "in": 0.15,
-   "out": 0.45,
-   "ctx": 256000,
-   "max_out": 204800,
-   "modality": "text+file->text",
-   "vision": false,
-   "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation. [Blog Post](https://mistral.ai/news/codestral-25-08)",
-   "created": 1754079630,
-   "source": "openrouter",
-   "job": 0.0024,
-   "blend": 0.225,
    "free": false
   },
   {
@@ -2685,6 +2631,24 @@
    "free": false
   },
   {
+   "id": "qwen/qwen3.8-27b:batch",
+   "slug": "qwen-qwen3-8-27b-batch",
+   "name": "Qwen: Qwen3.8 27B (batch)",
+   "provider": "Qwen",
+   "in": 0.12,
+   "out": 1.5,
+   "ctx": 262144,
+   "max_out": 235929,
+   "modality": "text+image+video->text",
+   "vision": true,
+   "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
+   "created": 1786722910,
+   "source": "openrouter",
+   "job": 0.0042,
+   "blend": 0.465,
+   "free": false
+  },
+  {
    "id": "z-ai/glm-4.5-air",
    "slug": "z-ai-glm-4-5-air",
    "name": "Z.ai: GLM 4.5 Air",
@@ -2955,6 +2919,24 @@
    "free": false
   },
   {
+   "id": "reflection/beam-1.0-501b-a23b",
+   "slug": "reflection-beam-1-0-501b-a23b",
+   "name": "Reflection: Beam 1.0 501B A23B",
+   "provider": "Reflection",
+   "in": 0.26,
+   "out": 1.0,
+   "ctx": 1048576,
+   "max_out": 943718,
+   "modality": "text->text",
+   "vision": false,
+   "description": "Beam 1.0 is Reflection's open-weight reasoning model for coding and long-horizon agentic workflows. It uses a sparse mixture-of-experts architecture with 501B total and 23B active parameters per token, and a...",
+   "created": 1792160499,
+   "source": "openrouter",
+   "job": 0.0046,
+   "blend": 0.445,
+   "free": false
+  },
+  {
    "id": "mistralai/mistral-small-3.1-24b-instruct",
    "slug": "mistralai-mistral-small-3-1-24b-instruct",
    "name": "Mistral: Mistral Small 3.1 24B",
@@ -3039,24 +3021,6 @@
    "vision": true,
    "description": "GLM-4.6V is a large multimodal model designed for high-fidelity visual understanding and long-context reasoning across images, documents, and mixed media. It supports up to 128K tokens, processes complex page layouts...",
    "created": 1765207462,
-   "source": "openrouter",
-   "job": 0.0048,
-   "blend": 0.45,
-   "free": false
-  },
-  {
-   "id": "mistralai/codestral-2508",
-   "slug": "mistralai-codestral-2508",
-   "name": "Mistral: Codestral 2508",
-   "provider": "Mistral",
-   "in": 0.3,
-   "out": 0.9,
-   "ctx": 256000,
-   "max_out": 204800,
-   "modality": "text+file->text",
-   "vision": false,
-   "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation. [Blog Post](https://mistral.ai/news/codestral-25-08)",
-   "created": 1754079630,
    "source": "openrouter",
    "job": 0.0048,
    "blend": 0.45,
@@ -3420,24 +3384,6 @@
    "source": "openrouter",
    "job": 0.0055,
    "blend": 0.5125,
-   "free": false
-  },
-  {
-   "id": "qwen/qwen3.8-27b:batch",
-   "slug": "qwen-qwen3-8-27b-batch",
-   "name": "Qwen: Qwen3.8 27B (batch)",
-   "provider": "Qwen",
-   "in": 0.16,
-   "out": 2.0,
-   "ctx": 262144,
-   "max_out": 235929,
-   "modality": "text+image+video->text",
-   "vision": true,
-   "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
-   "created": 1786722910,
-   "source": "openrouter",
-   "job": 0.0056,
-   "blend": 0.62,
    "free": false
   },
   {
@@ -3837,6 +3783,24 @@
    "free": false
   },
   {
+   "id": "amazon/ergo-1.0:batch",
+   "slug": "amazon-ergo-1-0-batch",
+   "name": "Amazon Ergo (batch)",
+   "provider": "Amazon Ergo (batch)",
+   "in": 0.468,
+   "out": 1.403,
+   "ctx": 1048576,
+   "max_out": 131072,
+   "modality": "text->text",
+   "vision": false,
+   "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+   "created": 1796147413,
+   "source": "openrouter",
+   "job": 0.0075,
+   "blend": 0.7018,
+   "free": false
+  },
+  {
    "id": "google/gemini-3.8-flash:batch",
    "slug": "google-gemini-3-8-flash-batch",
    "name": "Google: Gemini 3.8 Flash (batch)",
@@ -3960,24 +3924,6 @@
    "source": "openrouter",
    "job": 0.0078,
    "blend": 0.65,
-   "free": false
-  },
-  {
-   "id": "amazon/ergo-1.0:batch",
-   "slug": "amazon-ergo-1-0-batch",
-   "name": "Amazon Ergo (batch)",
-   "provider": "Amazon Ergo (batch)",
-   "in": 0.496,
-   "out": 1.451,
-   "ctx": 1048576,
-   "max_out": 131072,
-   "modality": "text->text",
-   "vision": false,
-   "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
-   "created": 1796147413,
-   "source": "openrouter",
-   "job": 0.0079,
-   "blend": 0.7348,
    "free": false
   },
   {
@@ -4611,24 +4557,6 @@
    "free": false
   },
   {
-   "id": "deepseek/deepseek-v4-pro",
-   "slug": "deepseek-deepseek-v4-pro",
-   "name": "DeepSeek: DeepSeek V4 Pro 0423",
-   "provider": "DeepSeek",
-   "in": 0.9,
-   "out": 1.7,
-   "ctx": 1048576,
-   "max_out": 393216,
-   "modality": "text->text",
-   "vision": false,
-   "description": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced reasoning, coding,...",
-   "created": 1777000679,
-   "source": "openrouter",
-   "job": 0.0124,
-   "blend": 1.1,
-   "free": false
-  },
-  {
    "id": "morph/morph-v3-large",
    "slug": "morph-morph-v3-large",
    "name": "Morph: Morph V3 Large",
@@ -5130,6 +5058,24 @@
    "source": "openrouter",
    "job": 0.018,
    "blend": 1.75,
+   "free": false
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "slug": "deepseek-deepseek-v4-pro",
+   "name": "DeepSeek: DeepSeek V4 Pro 0423",
+   "provider": "DeepSeek",
+   "in": 1.3,
+   "out": 2.6,
+   "ctx": 1048576,
+   "max_out": 943718,
+   "modality": "text->text",
+   "vision": false,
+   "description": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced reasoning, coding,...",
+   "created": 1777000679,
+   "source": "openrouter",
+   "job": 0.0182,
+   "blend": 1.625,
    "free": false
   },
   {
